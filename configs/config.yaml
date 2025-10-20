@@ -1,0 +1,54 @@
+seed: 1337
+
+data:
+  root_dir: data/processed
+  train_csv: train/metadata/frames.csv
+  val_csv: val/metadata/frames.csv
+  test_csv: test/metadata/frames.csv
+  mask_dir: masks
+  mask_suffix: "_mask.png"
+  restoration_targets:
+    - retinex
+  regression_targets:
+    - depth
+    - turbidity
+  crop_size: [512, 512]
+  batch_size: 4
+  num_workers: 8
+  pin_memory: true
+
+model:
+  in_channels: 3
+  num_classes: 6
+  encoder: resnet34
+  encoder_pretrained: true
+  decoder_base_channels: 256
+
+loss:
+  segmentation:
+    dice_weight: 1.0
+    ce_weight: 1.0
+  restoration:
+    l1_weight: 0.5
+    ssim_weight: 0.5
+  regression:
+    mse_weight: 1.0
+    corr_weight: 0.1
+
+training:
+  epochs: 100
+  optimizer: adamw
+  lr: 0.0003
+  weight_decay: 0.01
+  grad_clip: 1.0
+  amp: true
+  eval_interval: 1
+  checkpoint_interval: 10
+  log_interval: 1
+  save_dir: outputs
+  scheduler:
+    name: onecycle
+    max_lr: 0.001
+    pct_start: 0.3
+    div_factor: 25.0
+    final_div_factor: 1000.0

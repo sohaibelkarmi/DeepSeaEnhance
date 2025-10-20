@@ -1,0 +1,23 @@
+.venv/
+.mypy_cache/
+__pycache__/
+
+# IDE and OS junk
+.DS_Store
+
+# Model checkpoints and large exports
+outputs/
+exports/
+dataset/
+data/
+*.pt
+*.pth
+*.ckpt
+
+# Notebook artifacts
+.ipynb_checkpoints/
+
+# Python cache files
+*.pyc
+*.pyo
+*.pyd
